@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1e3a6e">
+<title>글자수 세기 · 바이트 계산 (EUC-KR·UTF-8) · 원고지 매수 1초 — 글자수 1초</title>
+<meta name="description" content="자소서·공기업·블로그 글을 붙여넣으면 공백 포함/제외 글자수, EUC-KR(한글 2B)·UTF-8(한글 3B) 바이트, 단어·줄 수, 200자 원고지 매수, 읽기·말하기 시간을 1초 만에 보여 줍니다. 목표 글자수 제한 바와 줄바꿈 제거·연속 공백 정리·복사·규격 프리셋 포함. 입력한 글은 서버로 전송되지 않고 브라우저에서만 처리됩니다.">
+<meta name="keywords" content="글자수 세기, 글자수 계산기, 바이트 계산기, 자소서 글자수, 공기업 글자수, EUC-KR 바이트, UTF-8 바이트, 원고지 매수, 공백 포함 글자수, 공백 제외 글자수, 1000바이트 몇자, 유튜브 설명 글자수, 인스타그램 글자수, 네이버 블로그 제목 글자수">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://text.1yeol.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="글자수 1초">
+<meta property="og:title" content="글자수·바이트·원고지 1초 세기 — 붙여넣으면 끝">
+<meta property="og:description" content="공백 포함·제외 글자수, EUC-KR(한글 2B)·UTF-8(한글 3B) 바이트, 200자 원고지 매수, 읽기·말하기 시간까지 실시간으로. 서버 전송 없이 브라우저에서만 계산합니다.">
+<meta property="og:url" content="https://text.1yeol.com/">
+<meta property="og:image" content="https://text.1yeol.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="글자수·바이트·원고지 1초 세기 (EUC-KR·UTF-8)">
+<meta name="twitter:description" content="붙여넣으면 공백 포함·제외 글자수, EUC-KR·UTF-8 바이트, 원고지 매수, 읽기·말하기 시간이 바로 바뀝니다.">
+<meta name="twitter:image" content="https://text.1yeol.com/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a6e'/%3E%3Cpath d='M16 20h32M16 30h24M16 40h28M16 50h14' stroke='%23f4c95d' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20261216">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3132562341790872" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://text.1yeol.com/#app",
+      "name": "글자수 1초 — 글자수·바이트·원고지 세기",
+      "url": "https://text.1yeol.com/",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "글자수·바이트 계산기",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "browserRequirements": "JavaScript를 지원하는 최신 브라우저 (Chrome, Edge, Safari, Firefox)",
+      "description": "자소서·공기업·블로그 글을 붙여넣으면 공백 포함·공백 제외 글자수, EUC-KR(한글 2바이트)·UTF-8(한글 3바이트) 바이트, 단어 수·줄 수·200자 원고지 매수·읽기/말하기 시간을 실시간으로 계산하는 무료 웹 도구입니다. 입력한 글은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "공백 포함·공백 제외 글자수 실시간 계산",
+        "EUC-KR(한글 2B)과 UTF-8(한글 3B) 바이트 동시 표시",
+        "단어 수·줄 수·200자 원고지 매수",
+        "읽기·말하기 예상 시간(분/초)",
+        "목표 글자수 제한 바(500·700·1,000·1,500·직접입력)와 남은 분량·초과 경고",
+        "줄바꿈 제거·연속 공백 정리·복사하기·초기화",
+        "공기업 자소서·네이버 블로그·인스타그램·유튜브 설명 규격 프리셋",
+        "브라우저 localStorage 자동 임시저장(끄기 토글 제공)"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://text.1yeol.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "공백 포함 글자수와 공백 제외 글자수는 무엇이 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "공백 포함 글자수는 띄어쓰기와 줄바꿈까지 한 글자씩 세고, 공백 제외 글자수는 띄어쓰기·탭·줄바꿈 등 모든 공백 문자를 빼고 셉니다. 이 도구는 줄바꿈도 1자로 셉니다. 채용 공고에 기준이 적혀 있지 않으면 공백 포함 글자수가 제한 안에 들도록 맞추는 편이 안전합니다. 공백 포함이 제한 안에 있으면 공백 제외는 항상 그보다 작기 때문입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "EUC-KR과 UTF-8 바이트는 왜 다른가요? 1,000바이트는 몇 자인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "한글 한 글자가 EUC-KR(CP949)에서는 2바이트, UTF-8에서는 3바이트이기 때문입니다. 영문·숫자·공백·줄바꿈은 두 방식 모두 1바이트입니다. 그래서 1,000바이트 제한은 EUC-KR 기준으로 한글 약 500자, UTF-8 기준으로는 약 333자입니다. 국내 자소서·공기업 채용 사이트는 EUC-KR(한글 2바이트) 방식이 많고, 최신 웹과 문서는 UTF-8(한글 3바이트)을 씁니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "줄바꿈(엔터)은 글자수와 바이트에서 어떻게 세나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 도구는 줄바꿈(\\n)을 공백 포함 글자수에서 1자, EUC-KR·UTF-8 바이트에서 1바이트로 셉니다. 공백 제외 글자수에서는 빠집니다. 인크루트처럼 윈도우 개행(CR+LF) 기준으로 줄바꿈을 2바이트로 세는 사이트도 있으니, 그런 곳에서는 줄 수만큼 더해 확인하세요. 공백 포함 글자수에서 줄바꿈을 세지 않는 사이트라면 줄 수만큼 빼면 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "이모지와 특수문자는 글자수·바이트에 어떻게 반영되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "글자수는 눈에 보이는 한 글자 단위로 세므로 피부색이 붙은 이모지(👍🏻), 국기(🇰🇷), 가족 이모지(👨‍👩‍👧‍👦)도 1자입니다. 바이트는 UTF-8에서 이모지 1개가 4바이트이고, 둥근따옴표(“ ”)·※ 같은 기호는 EUC-KR 2바이트·UTF-8 3바이트, 가운뎃점(·)은 두 방식 모두 2바이트입니다. 이모지는 EUC-KR로 저장되지 않지만 흔히 쓰는 계산처럼 2바이트로 근사합니다. 바이트가 빠듯하면 둥근따옴표를 곧은따옴표로, 가운뎃점을 쉼표로 바꾸면 1~2바이트씩 줄어듭니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 글이 서버로 전송되거나 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 브라우저(JavaScript) 안에서만 이루어지고 입력한 글은 어떤 서버로도 전송되지 않습니다. 자동 저장을 켜 두면 새로고침해도 글이 남도록 이 브라우저의 localStorage에만 저장되며, 자동 저장 토글을 끄거나 초기화 버튼을 누르면 바로 지워집니다. 공용 PC에서는 자동 저장을 끄고 사용한 뒤 초기화하세요." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "1yeol.com", "item": "https://1yeol.com/" },
+        { "@type": "ListItem", "position": 2, "name": "글자수 1초", "item": "https://text.1yeol.com/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="글자수 1초 홈">
+      <span class="brand-mark" aria-hidden="true">Aa</span>
+      <span class="brand-text">글자수 1초 <small>글자수·바이트·원고지</small></span>
+    </a>
+    <nav class="head-nav" aria-label="주요 메뉴">
+      <a href="#count">글자수 세기</a>
+      <a href="#standards">기준표</a>
+      <a href="#bytes">EUC-KR vs UTF-8</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="head-badge" title="입력한 글이 서버로 전송되지 않습니다">서버 전송 0</span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 히어로 (짧게 — 첫 화면에 입력창이 바로 보이도록) -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">붙여넣으면 끝 · 실시간</p>
+      <h1>글자수·바이트·원고지, <em>1초</em> 세기</h1>
+      <p class="hero-lead">
+        자소서·공기업·블로그 글을 붙여넣으면 공백 포함·제외 글자수, EUC-KR·UTF-8 바이트,
+        200자 원고지 매수, 읽기·말하기 시간이 바로 바뀝니다.
+        <strong>입력한 글은 서버로 전송되지 않고</strong> 내 브라우저에서만 계산됩니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 01 글자수 세기 -->
+  <section id="count" class="tool">
+    <div class="wrap">
+      <div class="tool-grid card">
+
+        <!-- 텍스트 입력 -->
+        <div class="editor-block">
+          <div class="editor-head">
+            <label for="text-input">텍스트 입력</label>
+            <label class="switch" title="이 브라우저에만 임시저장합니다">
+              <input type="checkbox" id="autosave" checked>
+              <span class="switch-track" aria-hidden="true"></span>
+              <span class="switch-label">자동 저장</span>
+            </label>
+          </div>
+          <textarea id="text-input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="여기에 글을 입력하거나 붙여넣으세요. (Ctrl+V)&#10;&#10;예) 저는 데이터로 문제를 풀어 왔습니다. 2025년 인턴십에서 문의 기록 1,200건을 분류해…"></textarea>
+          <div class="editor-meta">
+            <span id="save-status" class="save-status" role="status" aria-live="polite">자동 저장 켜짐 · 이 브라우저에만 저장</span>
+            <span class="editor-note">서버 전송 없음 · 새로고침해도 유지</span>
+          </div>
+        </div>
+
+        <!-- 실시간 카운트 카드 -->
+        <div class="stats-block">
+          <div class="stats-head"><span class="live-dot" aria-hidden="true"></span> 실시간 1초 카운트</div>
+          <div class="stat-grid">
+            <div class="stat stat-primary">
+              <span class="stat-label">공백 포함 글자수</span>
+              <span class="stat-value"><strong id="stat-chars">0</strong><em>자</em></span>
+              <span class="stat-sub">줄바꿈 포함 · 눈에 보이는 글자</span>
+            </div>
+            <div class="stat stat-primary">
+              <span class="stat-label">공백 제외 글자수</span>
+              <span class="stat-value"><strong id="stat-chars-no">0</strong><em>자</em></span>
+              <span class="stat-sub">띄어쓰기·줄바꿈 제외</span>
+            </div>
+            <div class="stat stat-primary stat-byte">
+              <span class="stat-label">EUC-KR 바이트</span>
+              <span class="stat-value"><strong id="stat-euckr">0</strong><em>B</em></span>
+              <span class="stat-sub">한글 2B · 자소서·공기업 기준</span>
+            </div>
+            <div class="stat stat-primary stat-byte">
+              <span class="stat-label">UTF-8 바이트</span>
+              <span class="stat-value"><strong id="stat-utf8">0</strong><em>B</em></span>
+              <span class="stat-sub">한글 3B · 웹·문서 표준</span>
+            </div>
+          </div>
+          <div class="stat-sub-grid">
+            <div class="mini"><span>단어 수</span><strong><b id="stat-words">0</b>개</strong></div>
+            <div class="mini"><span>줄 수</span><strong><b id="stat-lines">0</b>줄</strong></div>
+            <div class="mini"><span>200자 원고지</span><strong><b id="stat-sheets">0</b>매</strong></div>
+            <div class="mini"><span>읽기 <i>500자/분</i></span><strong id="stat-reading">0초</strong></div>
+            <div class="mini"><span>말하기 <i>300자/분</i></span><strong id="stat-speaking">0초</strong></div>
+          </div>
+          <p class="breakdown" id="breakdown">
+            내역 — 한글 <b id="bd-hangul">0</b> · 영문 <b id="bd-latin">0</b> · 숫자 <b id="bd-digit">0</b> · 기호 <b id="bd-symbol">0</b> · 이모지 <b id="bd-emoji">0</b> · 공백 <b id="bd-space">0</b> · 줄바꿈 <b id="bd-newline">0</b>
+          </p>
+          <div class="criteria">
+            <h2 class="ctl-title">세는 기준</h2>
+            <ul>
+              <li>글자수 — 눈에 보이는 한 글자(이모지·국기·피부색 1자), 줄바꿈 1자</li>
+              <li>EUC-KR — 한글 2B · 영문·숫자·공백·줄바꿈 1B</li>
+              <li>UTF-8 — 한글 3B · 이모지 4B</li>
+              <li>원고지 — 공백 포함 글자수 ÷ 200 올림 · 읽기 500자/분 · 말하기 300자/분</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 목표·보조 도구 -->
+        <div class="controls-block">
+
+          <div class="goal" id="goal-box">
+            <div class="goal-head">
+              <h2 class="ctl-title">목표 글자수 제한 바</h2>
+              <div class="goal-chips" role="group" aria-label="목표 글자수 빠른 선택">
+                <button type="button" class="goal-chip" data-goal="500" aria-pressed="false">500</button>
+                <button type="button" class="goal-chip" data-goal="700" aria-pressed="false">700</button>
+                <button type="button" class="goal-chip" data-goal="1000" aria-pressed="true">1,000</button>
+                <button type="button" class="goal-chip" data-goal="1500" aria-pressed="false">1,500</button>
+                <button type="button" class="goal-chip" data-goal="custom" aria-pressed="false">직접입력</button>
+              </div>
+            </div>
+            <div class="goal-row">
+              <label class="goal-field" for="goal-custom" id="goal-custom-wrap" hidden>
+                <span>목표</span>
+                <input id="goal-custom" type="number" inputmode="numeric" min="1" max="1000000" step="1" placeholder="예: 800">
+              </label>
+              <label class="goal-field goal-field-metric" for="goal-metric">
+                <span>기준</span>
+                <select id="goal-metric">
+                  <option value="chars">공백 포함 글자</option>
+                  <option value="charsNo">공백 제외 글자</option>
+                  <option value="euckr">EUC-KR 바이트</option>
+                  <option value="utf8">UTF-8 바이트</option>
+                </select>
+              </label>
+              <button type="button" class="link-btn" id="goal-clear">목표 해제</button>
+            </div>
+            <div class="goal-display">
+              <strong id="goal-remaining" class="goal-remaining">1,000자 남음</strong>
+              <span id="goal-detail" class="goal-detail">목표 1,000자 · 공백 포함 글자 기준 (0%)</span>
+            </div>
+            <div class="goal-track" id="goal-track" role="progressbar" aria-label="목표 달성률" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0">
+              <i id="goal-fill"></i>
+            </div>
+          </div>
+
+          <div class="actions" role="group" aria-label="텍스트 보조 도구">
+            <button type="button" class="btn" id="btn-remove-breaks" title="줄바꿈(엔터)을 모두 지웁니다">줄바꿈 제거</button>
+            <button type="button" class="btn" id="btn-collapse-spaces" title="연속된 공백을 한 칸으로, 줄 앞뒤 공백과 빈 줄을 정리합니다">연속 공백 정리</button>
+            <button type="button" class="btn btn-primary" id="btn-copy" title="입력한 글 전체를 클립보드에 복사합니다">복사하기</button>
+            <button type="button" class="btn btn-danger" id="btn-clear" title="입력한 글과 임시 저장을 지웁니다 — 한 번 더 누르면 지워집니다">초기화</button>
+          </div>
+
+          <div class="presets">
+            <h2 class="ctl-title">자주 쓰는 규격 프리셋</h2>
+            <div class="preset-list" role="group" aria-label="규격 프리셋">
+              <button type="button" class="preset-btn" data-preset="gonggong" aria-pressed="false">공기업 자소서 <small>EUC-KR 1,000B</small></button>
+              <button type="button" class="preset-btn" data-preset="naver" aria-pressed="false">네이버 블로그 <small>제목 100자</small></button>
+              <button type="button" class="preset-btn" data-preset="instagram" aria-pressed="false">인스타그램 <small>캡션 2,200자</small></button>
+              <button type="button" class="preset-btn" data-preset="youtube" aria-pressed="false">유튜브 설명 <small>5,000자</small></button>
+            </div>
+            <p class="preset-note" id="preset-note" hidden></p>
+          </div>
+          <p class="action-note" id="action-note" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <p class="under-tool">
+        글자수는 눈에 보이는 한 글자(이모지·국기·피부색 포함) 기준이고, 줄바꿈은 1자·1바이트로 셉니다.
+        세는 기준은 아래 <a href="#bytes">EUC-KR vs UTF-8 설명</a>과 FAQ에 정리했습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 애드센스 슬롯 1/3 · 상단 디스플레이 -->
+  <div class="wrap">
+    <aside class="ad-wrap ad-top" data-ad-position="top-display" aria-label="광고 영역">
+      <p class="ad-note">ADVERTISEMENT</p>
+      <ins class="adsbygoogle" style="display:block"
+           data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="3290568118" data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <!-- 02 기준표 -->
+  <section id="standards" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <div>
+          <h2>자소서·공기업 글자수·바이트 기준표</h2>
+          <p class="sec-lead">채용 공고·입력창에 적힌 기준이 항상 우선입니다. 아래는 2026년 12월 기준으로 국내 채용 사이트와 플랫폼이 안내하는 값을 정리한 것입니다.</p>
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <div class="table-scroll">
+          <table>
+            <caption>자소서·채용·학교생활기록부에서 흔히 쓰는 세는 방식</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">흔한 제한</th><th scope="col">세는 방식</th><th scope="col">확인할 곳</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>공기업·공공기관 자소서</td><td>문항당 500~1,000자 또는 1,000~2,000바이트</td><td>기관마다 다름 — 공백 포함 글자 또는 EUC-KR(한글 2B)</td><td>채용 공고·지원 입력창</td></tr>
+              <tr><td>대기업 자소서</td><td>문항당 500~1,000자</td><td>대부분 공백 포함 글자</td><td>채용 공고</td></tr>
+              <tr><td>사람인·잡코리아 글자수 세기</td><td>—</td><td>한글 2B, 영문·숫자·공백·줄바꿈 1B</td><td>사이트 표시값</td></tr>
+              <tr><td>인크루트 글자수 세기</td><td>—</td><td>한글 2B, 줄바꿈 2B(CRLF)</td><td>사이트 표시값</td></tr>
+              <tr><td>NEIS 학교생활기록부</td><td>항목별 바이트 제한</td><td>한글 3B, 영문·숫자 1B, 줄바꿈 2B</td><td>교육부 기재요령</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <caption>플랫폼 글자수 한도 (공식 안내 기준)</caption>
+            <thead>
+              <tr><th scope="col">플랫폼</th><th scope="col">항목</th><th scope="col">한도</th><th scope="col">비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>네이버 블로그</td><td>제목</td><td>100자</td><td>스마트에디터 ONE (네이버 고객센터)</td></tr>
+              <tr><td>네이버 블로그</td><td>태그</td><td>30자</td><td>태그 하나당</td></tr>
+              <tr><td>인스타그램</td><td>게시물 캡션</td><td>2,200자</td><td>Meta 게시 API 문서 · 해시태그·멘션 포함</td></tr>
+              <tr><td>유튜브</td><td>동영상 제목</td><td>100자</td><td>영문 기준 (YouTube 고객센터)</td></tr>
+              <tr><td>유튜브</td><td>동영상 설명</td><td>5,000자</td><td>영문 기준 (YouTube 고객센터)</td></tr>
+              <tr><td>X(트위터)</td><td>게시물</td><td>280 가중치</td><td>한글 1자 = 2 → 한글만 140자</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src-note">기준일 2026-12-16 · 플랫폼 정책은 바뀔 수 있으니 제출·발행 전에 해당 사이트 안내를 한 번 더 확인하세요. 네이버 블로그 제목 100자는 <a href="https://help.naver.com/service/5593/contents/15514" target="_blank" rel="noopener">네이버 블로그 고객센터</a> 안내 기준입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 애드센스 슬롯 2/3 · 중간 인아티클 -->
+  <div class="wrap">
+    <aside class="ad-wrap ad-mid" data-ad-position="mid-inarticle" aria-label="광고 영역">
+      <p class="ad-note">ADVERTISEMENT</p>
+      <ins class="adsbygoogle" style="display:block;text-align:center"
+           data-ad-layout="in-article" data-ad-format="fluid"
+           data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="7749842822"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <!-- 03 EUC-KR vs UTF-8 -->
+  <section id="bytes" class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">03</span>
+        <div>
+          <h2>EUC-KR과 UTF-8, 한글 바이트 차이</h2>
+          <p class="sec-lead">같은 글인데 계산기마다 바이트가 다르게 나오는 이유는 인코딩 기준이 다르기 때문입니다.</p>
+        </div>
+      </div>
+
+      <div class="answer-card">
+        <p class="answer-q">Q. 같은 한글인데 왜 EUC-KR은 2바이트, UTF-8은 3바이트인가요?</p>
+        <p class="answer-a" id="direct-answer">
+          <strong>한글 한 글자는 EUC-KR(CP949)에서 2바이트, UTF-8에서 3바이트입니다.</strong>
+          영문·숫자·공백·줄바꿈은 두 방식 모두 1바이트입니다. 그래서 1,000바이트 제한은 EUC-KR 기준으로 한글 약 500자, UTF-8 기준으로는 약 333자입니다. 국내 자소서·공기업 채용 사이트는 EUC-KR(한글 2바이트) 방식이 많고, 최신 웹과 문서는 UTF-8(한글 3바이트)을 씁니다.
+        </p>
+      </div>
+
+      <div class="tbl-wrap">
+        <div class="table-scroll">
+          <table>
+            <caption>문자 종류별 바이트 수 — 이 도구의 계산 기준</caption>
+            <thead>
+              <tr><th scope="col">문자 종류</th><th scope="col">EUC-KR (한글 2B)</th><th scope="col">UTF-8 (한글 3B)</th><th scope="col">예시·비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>영문·숫자·공백·기본 기호</td><td>1B</td><td>1B</td><td>A, 7, (space), . , ! ?</td></tr>
+              <tr><td>한글</td><td>2B</td><td>3B</td><td>가, 뷁 (자음만 쓴 ㅋㅋ도 2B)</td></tr>
+              <tr><td>한자</td><td>2B</td><td>3B</td><td>漢, 字</td></tr>
+              <tr><td>특수 기호</td><td>2B</td><td>2~3B</td><td>·(2B) ※ “ ” ‘ ’ …(3B)</td></tr>
+              <tr><td>이모지(😀)</td><td>2B 근사</td><td>4B</td><td>실제 EUC-KR로는 저장되지 않음</td></tr>
+              <tr><td>줄바꿈(Enter)</td><td>1B</td><td>1B</td><td>이 도구 기준 · 2B(CRLF)로 세는 사이트는 줄 수만큼 +</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h3>지원 사이트가 어느 기준인지 확인하는 법</h3>
+        <p>지원서 입력창에 <code>가</code> 한 글자만 넣어 보세요. 표시되는 바이트 수가 2 늘면 EUC-KR(한글 2바이트), 3 늘면 UTF-8(한글 3바이트) 기준입니다. 공고에 적힌 숫자와 입력창 표시가 다르면 입력창이 기준입니다.</p>
+
+        <h3>1,000바이트는 몇 자인가요?</h3>
+        <p>한글로만 채우면 EUC-KR 기준 500자, UTF-8 기준 333자입니다. 띄어쓰기와 영문·숫자(각 1B)가 섞이면 같은 바이트에 더 많은 글자가 들어가므로, 바이트 제한은 어림셈 대신 이 계산기의 <strong>EUC-KR 바이트</strong>·<strong>UTF-8 바이트</strong>를 보고 맞추는 편이 정확합니다.</p>
+
+        <h3>줄바꿈을 2바이트로 세는 사이트도 있나요?</h3>
+        <p>네. 인크루트 등 일부는 윈도우 개행(CR+LF) 기준으로 줄바꿈을 2바이트로 셉니다. 이 계산기는 줄바꿈(<code>\n</code>)을 1바이트로 세니, 그런 사이트에서는 <strong>줄 수만큼 더해</strong> 확인하세요. 예를 들어 3줄짜리 글은 2바이트가 더 나옵니다.</p>
+
+        <h3>이모지·특수문자는 어떻게 반영되나요?</h3>
+        <p>이모지(😀)는 UTF-8에서 4바이트이고, 실제 EUC-KR로는 저장되지 않지만 흔히 쓰는 계산처럼 2바이트로 근사합니다. 둥근따옴표(“ ”)·※ 같은 기호는 EUC-KR 2바이트·UTF-8 3바이트이고, 가운뎃점(·)은 두 방식 모두 2바이트입니다. 바이트가 빠듯하면 곧은따옴표(")와 쉼표로 바꾸는 것만으로도 1~2바이트씩 줄일 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 줄이는 법 + 관련 도구 -->
+  <section id="related" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">04</span>
+        <div>
+          <h2>바이트·글자수 줄이는 법과 관련 도구</h2>
+          <p class="sec-lead">제한에 살짝 넘칠 때는 내용을 지우기 전에 아래 순서로 줄여 보세요.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid">
+        <ol class="tip-list card">
+          <li><strong>빈 줄·연속 공백부터 정리</strong> — <kbd>연속 공백 정리</kbd> 버튼 한 번으로 줄 앞뒤 공백과 빈 줄이 줄어듭니다.</li>
+          <li><strong>둥근따옴표 → 곧은따옴표</strong> — “ ”는 EUC-KR 2B, " "는 1B입니다. 기호 하나에 1B씩 줄어요.</li>
+          <li><strong>가운뎃점(·) → 쉼표(,)</strong> — ·는 2B, ,는 1B입니다. 나열할 때 쉼표로 바꾸면 이득입니다.</li>
+          <li><strong>줄바꿈 2B 사이트 확인</strong> — 인크루트처럼 줄바꿈을 2B로 세는 곳이면 줄 수만큼 여유를 두세요.</li>
+          <li><strong>제출 전 입력창에서 최종 확인</strong> — 계산기는 참고용, 지원 사이트 입력창의 숫자가 최종 기준입니다.</li>
+        </ol>
+
+        <div class="related-list">
+          <a class="related-card related-main" href="https://02.1yeol.com/2026/12/3mb-100kb-124-500kb-pdf.html" target="_blank" rel="noopener">
+            <span class="rc-tag">02.1yeol.com · 파일다이어트 활용 글</span>
+            <strong>사진 3MB를 100KB로, 설치·전송 없이 1초 — 정부24 여권 500KB·이력서 사진 규격 맞추고 PDF 합치는 법</strong>
+            <span class="rc-desc">자소서에 붙일 증명사진·PDF 첨부가 용량 제한에 걸릴 때 확인하세요.</span>
+          </a>
+          <a class="related-card" href="https://file.1yeol.com/" target="_blank" rel="noopener">
+            <span class="rc-tag">file.1yeol.com</span>
+            <strong>파일다이어트 — 사진 용량 줄이기·PDF 합치기</strong>
+            <span class="rc-desc">서버 전송 없이 브라우저에서 사진·PDF를 100KB·200KB·500KB로.</span>
+          </a>
+          <a class="related-card" href="https://salary.1yeol.com/" target="_blank" rel="noopener">
+            <span class="rc-tag">salary.1yeol.com</span>
+            <strong>직장인·퇴사자 돈 계산기</strong>
+            <span class="rc-desc">연봉 실수령액·퇴직금·실업급여를 한 페이지에서.</span>
+          </a>
+          <a class="related-card" href="https://tax.1yeol.com/" target="_blank" rel="noopener">
+            <span class="rc-tag">tax.1yeol.com</span>
+            <strong>연말정산 환급·카드 황금비율 계산기</strong>
+            <span class="rc-desc">연봉·카드 사용액으로 환급액과 황금비율을 계산합니다.</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 FAQ -->
+  <section id="faq" class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">05</span>
+        <div>
+          <h2>자주 묻는 질문 (FAQ)</h2>
+          <p class="sec-lead">글자수·바이트를 세는 기준과 저장 방식에 대한 답입니다.</p>
+        </div>
+      </div>
+
+      <div class="faq">
+        <details class="faq-item" open>
+          <summary>공백 포함 글자수와 공백 제외 글자수는 무엇이 다른가요?</summary>
+          <p>공백 포함 글자수는 띄어쓰기와 줄바꿈까지 한 글자씩 세고, 공백 제외 글자수는 띄어쓰기·탭·줄바꿈 등 모든 공백 문자를 빼고 셉니다. 이 도구는 줄바꿈도 1자로 셉니다. 채용 공고에 기준이 적혀 있지 않으면 공백 포함 글자수가 제한 안에 들도록 맞추는 편이 안전합니다. 공백 포함이 제한 안에 있으면 공백 제외는 항상 그보다 작기 때문입니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>EUC-KR과 UTF-8 바이트는 왜 다른가요? 1,000바이트는 몇 자인가요?</summary>
+          <p>한글 한 글자가 EUC-KR(CP949)에서는 2바이트, UTF-8에서는 3바이트이기 때문입니다. 영문·숫자·공백·줄바꿈은 두 방식 모두 1바이트입니다. 그래서 1,000바이트 제한은 EUC-KR 기준으로 한글 약 500자, UTF-8 기준으로는 약 333자입니다. 국내 자소서·공기업 채용 사이트는 EUC-KR(한글 2바이트) 방식이 많고, 최신 웹과 문서는 UTF-8(한글 3바이트)을 씁니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>줄바꿈(엔터)은 글자수와 바이트에서 어떻게 세나요?</summary>
+          <p>이 도구는 줄바꿈(<code>\n</code>)을 공백 포함 글자수에서 1자, EUC-KR·UTF-8 바이트에서 1바이트로 셉니다. 공백 제외 글자수에서는 빠집니다. 인크루트처럼 윈도우 개행(CR+LF) 기준으로 줄바꿈을 2바이트로 세는 사이트도 있으니, 그런 곳에서는 줄 수만큼 더해 확인하세요. 공백 포함 글자수에서 줄바꿈을 세지 않는 사이트라면 줄 수만큼 빼면 됩니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>이모지와 특수문자는 글자수·바이트에 어떻게 반영되나요?</summary>
+          <p>글자수는 눈에 보이는 한 글자 단위로 세므로 피부색이 붙은 이모지(👍🏻), 국기(🇰🇷), 가족 이모지(👨‍👩‍👧‍👦)도 1자입니다. 바이트는 UTF-8에서 이모지 1개가 4바이트이고, 둥근따옴표(“ ”)·※ 같은 기호는 EUC-KR 2바이트·UTF-8 3바이트, 가운뎃점(·)은 두 방식 모두 2바이트입니다. 이모지는 EUC-KR로 저장되지 않지만 흔히 쓰는 계산처럼 2바이트로 근사합니다. 바이트가 빠듯하면 둥근따옴표를 곧은따옴표로, 가운뎃점을 쉼표로 바꾸면 1~2바이트씩 줄어듭니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>입력한 글이 서버로 전송되거나 저장되나요?</summary>
+          <p>아니요. 모든 계산은 브라우저(JavaScript) 안에서만 이루어지고 입력한 글은 어떤 서버로도 전송되지 않습니다. 자동 저장을 켜 두면 새로고침해도 글이 남도록 이 브라우저의 localStorage에만 저장되며, 자동 저장 토글을 끄거나 초기화 버튼을 누르면 바로 지워집니다. 공용 PC에서는 자동 저장을 끄고 사용한 뒤 초기화하세요.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 애드센스 슬롯 3/3 · 하단 멀티플렉스 -->
+  <div class="wrap">
+    <aside class="ad-wrap ad-bottom" data-ad-position="bottom-multiplex" aria-label="광고 영역">
+      <p class="ad-note">ADVERTISEMENT</p>
+      <ins class="adsbygoogle" style="display:block"
+           data-ad-format="autorelaxed"
+           data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="5123679483"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <section class="section" style="padding-top:26px">
+    <div class="wrap">
+      <div class="prose" style="font-size:12.5px;color:var(--ink-3)">
+        <p><b>세는 기준</b> 2026년 12월 16일 · 글자수는 눈에 보이는 한 글자(유니코드 그래프 클러스터) 기준, 줄바꿈은 1자·1바이트 · EUC-KR 바이트는 ASCII 1B / 그 외 2B(이모지 포함 근사) · UTF-8 바이트는 코드포인트 기준 정확값 · 200자 원고지 매수 = 공백 포함 글자수 ÷ 200 올림 · 읽기 500자/분, 말하기 300자/분 기준의 예상 시간입니다.</p>
+        <p>이 계산기는 참고 도구입니다. 채용 사이트·플랫폼의 입력창이 표시하는 숫자와 공고에 적힌 기준이 항상 우선입니다.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="links">
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="https://file.1yeol.com/" target="_blank" rel="noopener">사진·PDF 파일다이어트</a>
+      <a href="https://salary.1yeol.com/" target="_blank" rel="noopener">연봉 실수령액 계산기</a>
+      <a href="https://cheongyak.1yeol.com/" target="_blank" rel="noopener">청약·내집마련 진단기</a>
+      <a href="https://rent.1yeol.com/" target="_blank" rel="noopener">전세·월세 계산기</a>
+      <a href="https://car.1yeol.com/" target="_blank" rel="noopener">자동차 세금 계산기</a>
+    </div>
+    <p>© 2026 text.1yeol.com — 글자수·바이트·원고지 1초 세기 (무료, 회원가입 없음)</p>
+    <p>계산은 사용자의 브라우저 안에서만 이루어지며 입력한 글을 서버로 보내지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="app.js?v=20261216" defer></script>
+</body>
+</html>
